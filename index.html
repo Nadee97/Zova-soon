@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zova Creatives — Launching Very Soon</title>
+  <meta name="description"
+    content="Zova Creatives is an elite digital design and creative powerhouse. Launching very soon.">
+  <meta name="theme-color" content="#090a10">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23a855f7'>◆</text></svg>">
+
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       BACKGROUND & ATMOSPHERIC 3D STAGE
+       Positive stacking context ensures all layers render above base body color
+       ======================================================================== -->
+  <div class="bg-stage" id="bg-stage" aria-hidden="true">
+
+    <!-- 1. Mountain Landscape Layer -->
+    <div class="bg-mountain" id="bg-mountain"></div>
+
+    <!-- 2. Cinematic Moody Vignette & Ambient Light -->
+    <div class="bg-vignette"></div>
+
+    <!-- 3. Ambient Violet Glow Orbs -->
+    <div class="glow-orb glow-top-left"></div>
+    <div class="glow-orb glow-center"></div>
+    <div class="glow-orb glow-bottom-right"></div>
+
+    <!-- 4. Multi-Layered Atmospheric Drifting Fog & Clouds -->
+    <div class="fog-wrapper" id="fog-wrapper">
+      <!-- Low Mountain Mist Layer (Drifting Right) -->
+      <div class="fog-track fog-track-1">
+        <div class="fog-pane fog-pane-1"></div>
+        <div class="fog-pane fog-pane-1"></div>
+      </div>
+      <!-- Mid-Altitude Rolling Clouds Layer (Drifting Left) -->
+      <div class="fog-track fog-track-2">
+        <div class="fog-pane fog-pane-2"></div>
+        <div class="fog-pane fog-pane-2"></div>
+      </div>
+      <!-- High Atmospheric Storm Vapor Layer (Drifting Right) -->
+      <div class="fog-track fog-track-3">
+        <div class="fog-pane fog-pane-3"></div>
+        <div class="fog-pane fog-pane-3"></div>
+      </div>
+    </div>
+
+    <!-- 5. Interactive Canvas Particle Field (Stars & Embers) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 6. Film Grain Texture -->
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN FOREGROUND 3D PARALLAX CONTAINER
+       ======================================================================== -->
+  <div class="site-wrapper" id="parallax-container">
+
+    <!-- Top Navigation Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="brand-dot"></span>
+        <a href="#" class="brand-title">ZOVA CREATIVES</a>
+        <span class="brand-badge">STUDIO &bull; 2027</span>
+      </div>
+
+      <div class="header-actions">
+        <!-- VIP Early Access Trigger -->
+        <button class="action-btn pill-btn" id="notify-open-btn">
+          <span>Get Early Access</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Content -->
+    <main class="hero-section">
+      <div class="hero-inner" id="hero-tilt-card">
+
+        <!-- Eyebrow Tagline -->
+        <div class="hero-eyebrow fade-in-up" style="--delay: 0.1s;">
+          <span class="eyebrow-accent">DIGITAL EXPERIENCE &bull; BRANDING &bull; MOTION</span>
+        </div>
+
+        <!-- Core Headline from Reference Image -->
+        <div class="headline-container fade-in-up" style="--delay: 0.25s;">
+          <h1 class="main-heading">
+            <span class="headline-launching">LAUNCHING</span>
+            <span class="headline-verysoon">VERY SOON<span class="accent-period">.</span></span>
+          </h1>
+        </div>
+
+        <!-- Agency Descriptor -->
+        <p class="hero-description fade-in-up" style="--delay: 0.35s;">
+          We are engineering an avant-garde digital collective. Crafting transformative brands, immersive 3D web
+          experiences, and visual systems designed for industry leaders.
+        </p>
+
+        <!-- Countdown Timer Display (Signature Style from Reference Image) -->
+        <div class="countdown-container fade-in-up" id="countdown-card" style="--delay: 0.5s;"
+          aria-label="Launch Countdown Timer">
+
+          <!-- Days Unit -->
+          <div class="countdown-unit" data-unit="days">
+            <div class="digit-box">
+              <span class="unit-number" id="days-val">19</span>
+              <span class="unit-label">DAYS</span>
+            </div>
+            <div class="unit-glow"></div>
+          </div>
+
+          <!-- Hours Unit -->
+          <div class="countdown-unit" data-unit="hours">
+            <div class="digit-box">
+              <span class="unit-number" id="hours-val">23</span>
+              <span class="unit-label">HOURS</span>
+            </div>
+            <div class="unit-glow"></div>
+          </div>
+
+          <!-- Minutes Unit -->
+          <div class="countdown-unit" data-unit="minutes">
+            <div class="digit-box">
+              <span class="unit-number" id="minutes-val">59</span>
+              <span class="unit-label">MINUTES</span>
+            </div>
+            <div class="unit-glow"></div>
+          </div>
+
+          <!-- Seconds Unit -->
+          <div class="countdown-unit" data-unit="seconds">
+            <div class="digit-box">
+              <span class="unit-number" id="seconds-val">49</span>
+              <span class="unit-label">SECONDS</span>
+            </div>
+            <div class="unit-glow"></div>
+          </div>
+
+        </div>
+
+        <!-- Inline Notify Me Form -->
+        <div class="newsletter-wrap fade-in-up" style="--delay: 0.65s;">
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" id="email-input" placeholder="Enter your email" required autocomplete="email">
+            </div>
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span>Notify Me</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="form-feedback" id="form-feedback"></div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="site-footer fade-in-up" style="--delay: 0.8s;">
+      <div class="footer-left">
+        <span class="footer-domain">zovacreatives.com</span>
+        <span class="footer-separator">&bull;</span>
+        <span class="footer-tagline">All Rights Reserved &copy; 2027</span>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram"
+          aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" title="X (Twitter)"
+          aria-label="Twitter">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link" title="Dribbble"
+          aria-label="Dribbble">
+          <i class="fa-brands fa-dribbble"></i>
+        </a>
+        <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-link" title="Behance"
+          aria-label="Behance">
+          <i class="fa-brands fa-behance"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn"
+          aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:hello@zovacreatives.com" class="social-link" title="Direct Email" aria-label="Email">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Early Access / VIP Inquire Modal -->
+  <div class="modal-backdrop" id="contact-modal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header">
+        <span class="modal-subtitle">ZOVA CREATIVES &bull; VIP ACCESS</span>
+        <h3 class="modal-title">Be Part of the Launch</h3>
+        <p class="modal-desc">Get priority access to our design studio roster, private portfolio drops, and inaugural
+          agency projects.</p>
+      </div>
+      <form class="modal-form" id="modal-form">
+        <div class="form-field">
+          <label for="modal-name">Your Name</label>
+          <input type="text" id="modal-name" placeholder="Alex Morgan" required>
+        </div>
+        <div class="form-field">
+          <label for="modal-email">Email Address</label>
+          <input type="email" id="modal-email" placeholder="alex@company.com" required>
+        </div>
+        <div class="form-field">
+          <label for="modal-interest">Inquiry Type</label>
+          <select id="modal-interest">
+            <option value="client">New Client Project / Inquiry</option>
+            <option value="press">Press & Media Feature</option>
+            <option value="talent">Design & Engineering Talent</option>
+            <option value="waitlist">General Launch Waitlist</option>
+          </select>
+        </div>
+        <button type="submit" class="modal-submit-btn">
+          <span>Claim VIP Access</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+      <div class="modal-feedback" id="modal-feedback"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast-notification" role="alert" aria-live="assertive">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span class="toast-message">Message sent successfully!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
